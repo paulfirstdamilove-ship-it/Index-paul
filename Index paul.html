@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul Akerele | Computer Scientist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --dark: #08151d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #08151d 0%, #0f2a38 100%);
+            color: #eee;
+            line-height: 1.85;
+            scroll-behavior: smooth;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(8, 21, 29, 0.97);
+            backdrop-filter: blur(25px);
+            z-index: 1000;
+            padding: 1.3rem 0;
+        }
+        nav {
+            max-width: 1450px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 4rem;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 3.2rem;
+            font-weight: 500;
+            transition: all 0.4s;
+        }
+        .nav-links a:hover { color: var(--primary); transform: translateY(-5px); }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(8,21,29,0.88), rgba(8,21,29,0.93)),
+                        url('https://source.unsplash.com/random/1920x1080/?futuristic,technology,ai') center/cover no-repeat;
+        }
+        .hero img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 8px solid var(--primary);
+            margin-bottom: 40px;
+            box-shadow: 0 0 120px rgba(0, 212, 255, 0.8);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+        .hero h1 { font-size: 5rem; margin-bottom: 15px; font-weight: 700; }
+        .typing { font-size: 2.1rem; color: var(--primary); min-height: 85px; font-weight: 500; }
+
+        .btn {
+            margin: 18px 12px;
+            padding: 22px 58px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .btn-primary { background: var(--primary); color: #08151d; }
+        .btn-secondary { background: transparent; color: white; border: 3px solid var(--primary); }
+        .btn:hover { transform: scale(1.12) translateY(-8px); }
+
+        section {
+            padding: 140px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 75px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+        .card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(0,212,255,0.25);
+            border-radius: 28px;
+            padding: 42px;
+            transition: all 0.6s ease;
+        }
+        .card:hover {
+            transform: translateY(-25px);
+            border-color: var(--primary);
+        }
+
+        form {
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.07);
+            padding: 55px;
+            border-radius: 28px;
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(0,212,255,0.35);
+            border-radius: 14px;
+            color: white;
+            font-size: 1.1rem;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.2);
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: var(--primary);
+            color: #08151d;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Paul Akerele</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="https://source.unsplash.com/random/300x300/?african+man+professional+portrait" alt="Paul Akerele">
+        <h1>Paul Akerele</h1>
+        <p class="typing" id="typing-text"></p>
+        <div>
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Let's Connect</button>
+            <button class="btn btn-secondary" onclick="window.open('resume.pdf', '_blank')">
+                <i class="fas fa-download"></i> Download Resume
+            </button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="cards">
+            <div class="card">
+                <p style="font-size: 1.45rem; text-align: center;">
+                    Dedicated Computer Science student at Crawford University with a passion for crafting elegant, 
+                    scalable, and impactful software solutions using modern technologies.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills &amp; Expertise</h2>
+        <div class="cards">
+            <div class="card"><h3>Frontend</h3><p>HTML5 • CSS3 • JavaScript • Responsive Design</p></div>
+            <div class="card"><h3>Programming</h3><p>Python • C++ • Data Structures • Algorithms</p></div>
+            <div class="card"><h3>Tools</h3><p>Git • GitHub • SQL • VS Code</p></div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="cards">
+            <div class="card"><h3>Student Management System</h3><p>Full-featured academic management platform</p></div>
+            <div class="card"><h3>Library Management System</h3><p>Advanced book inventory and borrowing system</p></div>
+            <div class="card"><h3>Smart Task Manager</h3><p>Modern productivity tool with drag &amp; drop</p></div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2>Achievements</h2>
+        <div class="cards">
+            <div class="card"><h3>🏆 Dean's List</h3><p>2024 - 2025 Academic Session</p></div>
+            <div class="card"><h3>🚀 Hackathon Winner</h3><p>1st Place - University Innovation Hackathon 2025</p></div>
+            <div class="card"><h3>📜 Certified</h3><p>Google IT Support Professional</p></div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>Testimonials</h2>
+        <div class="cards">
+            <div class="card">
+                <p>"Paul is exceptionally talented and always delivers high-quality work."</p>
+                <strong>— Dr. Adebayo, Head of Computer Science</strong>
+            </div>
+            <div class="card">
+                <p>"One of the most dedicated students I've worked with."</p>
+                <strong>— Sarah Johnson, Course Mate</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>B.Sc. Computer Science</h3>
+                <p><strong>Crawford University</strong> — Expected Graduation: 2027</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <form action="https://formspree.io/f/REPLACE_WITH_YOUR_CODE" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" rows="8" placeholder="Write your message here..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:24px;">Send Message</button>
+        </form>
+        <p style="text-align:center; margin-top: 30px;">
+            Or email me directly: <strong>paulfirstdamilove@gmail.com</strong>
+        </p>
+    </section>
+
+    <div id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer style="background:#050f14; text-align:center; padding:70px 20px 40px;">
+        <p><strong>Connect With Me</strong></p>
+        <div style="margin: 35px 0; font-size:2.6rem;">
+            <a href="https://www.linkedin.com/in/paul-akerele-8b2481422/" target="_blank" style="color:var(--primary); margin:0 20px;"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/paulfirstdamilove-ship-it" target="_blank" style="color:var(--primary); margin:0 20px;"><i class="fab fa-github"></i></a>
+            <a href="https://www.facebook.com/paul.akerele" target="_blank" style="color:var(--primary); margin:0 20px;"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/2348105718393" target="_blank" style="color:var(--primary); margin:0 20px;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>paulfirstdamilove@gmail.com | 08105718393</p>
+        <p style="margin-top:40px; opacity:0.7;">© 2026 Paul Akerele • Built with Passion &amp; Excellence</p>
+    </footer>
+
+    <script>
+        const phrases = ["Computer Science Student", "Aspiring Software Engineer", "Passionate Problem Solver", "Future Tech Leader"];
+        let i = 0, j = 0, current = [], isDeleting = false;
+
+        function type() {
+            const el = document.getElementById("typing-text");
+            const phrase = phrases[i];
+
+            if (!isDeleting && j <= phrase.length) current.push(phrase[j++]);
+            else if (isDeleting && j >= 0) { current.pop(); j--; }
+
+            el.innerHTML = current.join('');
+
+            if (!isDeleting && j === phrase.length) {
+                isDeleting = true;
+                setTimeout(type, 1900);
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                setTimeout(type, 900);
+            } else {
+                setTimeout(type, isDeleting ? 30 : 60);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('backToTop').style.display = window.scrollY > 700 ? 'flex' : 'none';
+        });
+
+        window.onload = type;
+    </script>
+</body>
+</html>
